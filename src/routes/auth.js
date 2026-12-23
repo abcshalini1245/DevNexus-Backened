@@ -35,10 +35,17 @@ authRouter.post("/signup",async(req,res)=>{
     //create a session or token for the user and send it to the client
      const token = await savedUser.getJWT() ;
     //  JWT.sign({ _id: user._id}, secretKey, { expiresIn: '1d' }); //creating a token for the user
-     res.cookie('token', token, 
-        // {httpOnly: true}
-        {expires: new Date(Date.now() + 24 * 60 * 60 * 1000)}
-        ); //setting the token in the cookie
+    //  res.cookie('token', token, 
+    //     // {httpOnly: true}
+    //     {expires: new Date(Date.now() + 24 * 60 * 60 * 1000)}
+    //     ); //setting the token in the cookie
+
+    res.cookie('token', token, {
+    expires: new Date(Date.now() + 24 * 60 * 60 * 1000),
+    httpOnly: true,
+    secure: true,
+    sameSite: "none"
+});
     res.json( {message: "User signed up successfully", data: savedUser} ); //responding to the client
     }catch(err){
         res.status(500).send(err.message);          
@@ -64,10 +71,16 @@ authRouter.post("/login", async (req, res) => {
      //create a session or token for the user and send it to the client
      const token = await user.getJWT() ;
     //  JWT.sign({ _id: user._id}, secretKey, { expiresIn: '1d' }); //creating a token for the user
-     res.cookie('token', token, 
-        // {httpOnly: true}
-        {expires: new Date(Date.now() + 24 * 60 * 60 * 1000)}
-        ); //setting the token in the cookie
+    //  res.cookie('token', token, 
+    //     // {httpOnly: true}
+    //     {expires: new Date(Date.now() + 24 * 60 * 60 * 1000)}
+    //     ); //setting the token in the cookie
+    res.cookie('token', token, {
+    expires: new Date(Date.now() + 24 * 60 * 60 * 1000),
+    httpOnly: true,
+    secure: true,
+    sameSite: "none"
+});
      res.send(user); //if login is successful         
 
     }
@@ -79,7 +92,12 @@ authRouter.post("/login", async (req, res) => {
 
 authRouter.post("/logout",  async (req, res) => {
     try{
-        res.clearCookie("token"); //clearing the token from the cookie  
+        // res.clearCookie("token"); //clearing the token from the cookie 
+        res.clearCookie("token", {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none"
+}); 
         res.send("Logout successful"); //responding to the client   
         
         // res.cookie('token', '', { expires: new Date(0) }); //clearing the token from the cookie
