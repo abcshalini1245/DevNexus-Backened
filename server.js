@@ -37,9 +37,14 @@ connectDB()
     console.log("Calling cron...");
     startDailyNotificationCron();
 
-    server.listen(7777, () => {
-      console.log("🚀 Server running on port 7777");
-    });
+    // server.listen(7777, () => {
+    //   console.log("🚀 Server running on port 7777");
+    // });
+    const PORT = process.env.PORT || 7777;
+
+server.listen(PORT, () => {
+    console.log(`🚀 Server running on port ${PORT}`);
+});
   })
   .catch((err) => {
     console.error("❌ Error connecting to MongoDB:", err);
