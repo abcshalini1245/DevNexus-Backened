@@ -14,13 +14,20 @@ const app = express(); //instance of express js applcation
 // ];
 
 
+// const allowedOrigins = [
+//   "http://localhost:5173",
+//   "http://3.26.8.106",
+//   "http://devnexus.duckdns.org",
+//   "https://devnexus-web-app.vercel.app",
+// ];
+
+
 const allowedOrigins = [
   "http://localhost:5173",
-  "http://3.26.8.106",
-  "http://devnexus.duckdns.org",
   "https://devnexus-web-app.vercel.app",
+  "https://dev-nexus-web-app.vercel.app",
+  "https://dev-nexus-web-i8rx25dff-abcshalini1245s-projects.vercel.app",
 ];
-
 
 app.use(
   cors({
@@ -34,6 +41,19 @@ app.use(
     credentials: true,
   })
 );
+
+// app.use(
+//   cors({
+//     origin: (origin, callback) => {
+//       if (!origin || allowedOrigins.includes(origin)) {
+//         callback(null, true);
+//       } else {
+//         callback(new Error("Not allowed by CORS"));
+//       }
+//     },
+//     credentials: true,
+//   })
+// );
 
 // const User = require('./models/user'); //importing the user modelnodemon server.js
 
