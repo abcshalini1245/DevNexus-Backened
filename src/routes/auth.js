@@ -64,6 +64,7 @@ authRouter.post("/login", async (req, res) => {
          return res.status(404).send("User not found"); //if user not found
      }
      const isMatch = await user.validatePassword(password); //validating the password using the method defined in the user model
+     console.log("Password match:", isMatch);
     //  bcrypt.compare(password, user.password); //comparing the password
      if (!isMatch) {
          return res.status(401).send("Invalid credentials"); //if password doesn't match
