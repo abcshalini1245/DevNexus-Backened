@@ -32,6 +32,10 @@ authRouter.post("/signup",async(req,res)=>{
     user.password = passwordHashed; //replacing the plain password with hashed password
     
     const savedUser = await user.save(); //saving the user to the database
+    console.log(
+  "Signup password verification:",
+  await bcrypt.compare(req.body.password, savedUser.password)
+);
     //create a session or token for the user and send it to the client
      const token = await savedUser.getJWT() ;
     //  JWT.sign({ _id: user._id}, secretKey, { expiresIn: '1d' }); //creating a token for the user
