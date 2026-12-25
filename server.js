@@ -14,17 +14,34 @@ const server = http.createServer(app);
 // const initializeSocket = require("./src/config/socket");
 
 
-const io = new Server(server, {
+// const io = new Server(server, {
     
+//   cors: {
+//     origin: [
+//       "http://localhost:5173",
+//       "http://3.26.8.106",
+//       "http://devnexus.duckdns.org",
+//     ],
+//     credentials: true,
+//   },
+// });
+
+
+const io = new Server(server, {
   cors: {
     origin: [
       "http://localhost:5173",
       "http://3.26.8.106",
       "http://devnexus.duckdns.org",
+      "https://dev-nexus-web-app.vercel.app"
     ],
+    methods: ["GET", "POST"],
     credentials: true,
   },
 });
+
+
+
 console.log("Socket.IO Initialized");
 // Initialize Socket.IO
 initializeSocket(io);

@@ -23,7 +23,7 @@ authRouter.post("/signup",async(req,res)=>{
     //     password: "1234",
     //     age: 24,    
 
-    // });
+    // });const io = new Server(server, {
 
     try{
         validateSignUpData(req); //validating the signup data
